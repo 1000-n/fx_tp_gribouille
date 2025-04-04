@@ -59,13 +59,18 @@ public class TP2App extends Application {
   private void onAjouteTout(ActionEvent actionEvent) {
     droite.getItems().addAll(gauche.getItems());
     gauche.getItems().clear();
+    ajouteTout.setDisable(true);
+    retireTout.setDisable(false);
     //TODO active/désactive les boutons
   }
 
   /** Ajoute tous les éléments de droite dans la liste de gauche
    Active le bouton "Ajouter tout" et désactive le bouton "Retirer tout" */
   private void onRetireTout(ActionEvent actionEvent) {
-    //TODO
+	    gauche.getItems().addAll(droite.getItems());
+	    droite.getItems().clear();
+	    retireTout.setDisable(true);
+	    ajouteTout.setDisable(false);
   }
 
   /** Prépare les menus et leurs événements */
@@ -91,6 +96,12 @@ public class TP2App extends Application {
    Active le bouton "Ajouter tout"
    */
   private void prepareListe() {
+	  String s1 = "camcam";
+	  String s2 = "mimi";
+	  String s3= "zoralex";
+	  String s4 = "leZ";
+	  gauche.getItems().addAll(s1,s2,s3,s4);
+	  
     //TODO active le bouton "Ajouter tout"
   }
 

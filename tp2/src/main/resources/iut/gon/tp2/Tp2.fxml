@@ -40,7 +40,7 @@
                    GridPane.rowIndex="3"/>
            <Label text="Étudiants"/>
            <Label text="Groupe" GridPane.columnIndex="2"/>
-           <Button id="ajouteTout" mnemonicParsing="false" disable="true" text="Ajouter Tout" GridPane.rowIndex="3"/>
+           <Button id="ajouteTout" mnemonicParsing="false" disable="false" text="Ajouter Tout" GridPane.rowIndex="3"/>
        </GridPane>
    </center>
 </BorderPane>
