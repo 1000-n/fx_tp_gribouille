@@ -51,6 +51,24 @@ public class TP2App extends Application {
   private void prepareBoutons() {
     ajouteTout.setOnAction(this::onAjouteTout);
     retireTout.setOnAction(this::onRetireTout);
+    versDroite.addEventHandler(ActionEvent.ACTION, (event) -> {
+    	if(gauche.getSelectionModel().getSelectedIndex() != -1) {
+    		String s = gauche.getItems().remove(gauche.getSelectionModel().getSelectedIndex());
+    		droite.getItems().add(s);
+    		
+    		gauche.getSelectionModel().clearSelection();
+    		
+    	}
+    });
+    versGauche.addEventHandler(ActionEvent.ACTION, (event) -> {
+    	if(droite.getSelectionModel().getSelectedIndex() != -1) {
+    		String s = droite.getItems().remove(droite.getSelectionModel().getSelectedIndex());
+    		gauche.getItems().add(s);
+    		
+    		droite.getSelectionModel().clearSelection();
+    		
+    	}
+    });
     // TODO actions des deux boutons centraux
   }
 
@@ -101,8 +119,8 @@ public class TP2App extends Application {
 	  String s3= "zoralex";
 	  String s4 = "leZ";
 	  gauche.getItems().addAll(s1,s2,s3,s4);
-	  
-    //TODO active le bouton "Ajouter tout"
+	  ajouteTout.setDisable(false);
+
   }
 
   private void extraitIds(Scene scene) {
