@@ -20,6 +20,11 @@ public class App extends Application {
         scene = new Scene(loadFXML("primary"), 640, 480);
         stage.setScene(scene);
         stage.show();
+        GrilleModel model  = new GrilleModel();
+        model.remplirGrille();
+        GrilleController gc = new GrilleController(model);
+        
+        
     }
 
     static void setRoot(String fxml) throws IOException {
@@ -28,6 +33,7 @@ public class App extends Application {
 
     private static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        fxmlLoader.setController(GrilleController.class);
         return fxmlLoader.load();
     }
 

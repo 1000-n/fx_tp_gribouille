@@ -13,6 +13,11 @@ import javafx.scene.layout.GridPane;
 public class GrilleController implements Initializable{
 	private @FXML GridPane grille;
 	private Label[][] etiquettes = new Label[3][3];
+	private GrilleModel model;
+	
+	public GrilleController(GrilleModel model) {
+		this.model = model;
+	}
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
@@ -21,7 +26,7 @@ public class GrilleController implements Initializable{
 		
 		for(int i = 0; i < 3; i++ ) {
 			for(int j = 0; j < 3; j++) {
-				Label lab= new Label(String.format("L%dC%d", j, i));
+				Label lab= new Label(model.getCase(j, i));
 				lab.setOnMouseClicked((MouseEvent e) -> lab.setText("Bonjour"));
 				lab.setMaxSize(1000, 1000);
 				lab.setAlignment(Pos.CENTER);
