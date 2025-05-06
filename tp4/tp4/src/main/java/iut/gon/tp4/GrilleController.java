@@ -28,7 +28,8 @@ public class GrilleController implements Initializable {
     this.modele =  new GrilleModel();
     this.table = score;
   }
-
+  
+  private @FXML MenusController menusController;
   private @FXML GridPane grille;
   private @FXML HBox statut;
   private @FXML Label joueur;
@@ -52,6 +53,7 @@ public class GrilleController implements Initializable {
         label.setFont(Font.font(24));
       }
     joueur.textProperty().bind(modele.texteJoueur);
+    menusController.setParams(this.modele, this.table);
   }
 
   public void joueCase(int lg, int col) {
@@ -77,12 +79,12 @@ public class GrilleController implements Initializable {
 		  gagnant.showAndWait().orElse(joueur);
 		  String nomJoueur = gagnant.getResult();
 		  table.ajouteVictoire(nomJoueur);
-		  onMenuTable(null);
+		  menusController.onMenuTable(null);
 		  
 	  }
 	  else {
 		  table.ajouteNulle();
-		  onMenuTable(null);
+		  menusController.onMenuTable(null);
 	  }
 		  
 
@@ -90,32 +92,5 @@ public class GrilleController implements Initializable {
 
   }
 
-  @FXML
-  public void onMenuNouvelle(ActionEvent evt) {
-    modele.nouvellePartie();
-  }
-  @FXML
-  public void onMenuTable(ActionEvent evt) {
-    //TODO appeler la table des scores
-	  
 
-	  FXMLLoader loader = new FXMLLoader(GrilleController.class.getResource("table.fxml"));
-	  
-	try {
-		  BorderPane nvelleRacine = loader.load();
-		  TableController controller = loader.getController();  
-		  controller.setScores(table); 
-		  grille.getScene().setRoot(nvelleRacine);
-		  
-	} catch (IOException e) {
-		// TODO Auto-generated catch block
-		e.printStackTrace();
-	}
-
-  }
-
-  @FXML
-  public void onMenuQuitter(ActionEvent evt) {
-    Platform.exit();
-  }
 }
