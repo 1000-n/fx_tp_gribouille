@@ -7,6 +7,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
 import java.net.URL;
@@ -21,6 +22,25 @@ public class TableController {
 
   public void onFermer(ActionEvent event) {
     //TODO appeler la grille
+	  
+	    FXMLLoader loader = new FXMLLoader(Morpion.class.getResource("grille.fxml"));
+
+
+	    try {
+		
+			  GrilleController controller = new GrilleController(scores);
+			  loader.setController(controller);
+			  BorderPane nvelleRacine = loader.load();
+			  table.getScene().setRoot(nvelleRacine);
+			  
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		  
+			
+
   }
 
   public void onReinit(ActionEvent event) {
