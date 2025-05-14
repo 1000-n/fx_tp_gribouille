@@ -22,7 +22,7 @@ public class GrilleController implements Initializable{
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		
-		grille.setStyle("-fx-background-color: seashell");
+	grille.setStyle("-fx-background-color: hotpink");
 		
 		for(int i = 0; i < 3; i++ ) {
 			for(int j = 0; j < 3; j++) {
