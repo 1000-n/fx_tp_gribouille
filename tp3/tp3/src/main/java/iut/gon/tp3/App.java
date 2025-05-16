@@ -30,7 +30,7 @@ public class App extends Application {
         	switch (event.getText()) {
         	case "1" : model.setCase(2,0, "Touche"); break;
         	case "2" : model.setCase(2,1, "Touche"); break;
-        	case "3" : model.setCase(2,3, "Touche"); break;
+        	case "3" : model.setCase(2,2, "Touche"); break;
         	case "4" : model.setCase(1,0, "Touche"); break;
         	case "5" : model.setCase(1,1, "Touche"); break;
         	case "6" : model.setCase(1,2, "Touche"); break;

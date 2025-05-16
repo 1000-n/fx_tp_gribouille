@@ -26,8 +26,11 @@ public class GrilleController implements Initializable{
 		model.remplirGrille();
 		for(int i = 0; i < 3; i++ ) {
 			for(int j = 0; j < 3; j++) {
-				Label lab= new Label(model.getCase(j, i));
-				lab.setOnMouseClicked((MouseEvent e) -> lab.setText("Bonjour"));
+				Label lab = new Label();
+				lab.textProperty().bind(model.getCase(j, i));
+				int lig = i;
+				int col = j;
+				lab.setOnMouseClicked((MouseEvent e) -> model.setCase(col, lig, "Bonjour"));
 				lab.setMaxSize(1000, 1000);
 				lab.setAlignment(Pos.CENTER);
 				grille.add(lab, i, j);
