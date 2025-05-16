@@ -27,13 +27,13 @@
                 </Menu>
                 <Menu mnemonicParsing="false" text="Difficulté">
                      <items>
-                        <RadioMenuItem mnemonicParsing="false" selected="true" text="Facile">
+                        <RadioMenuItem mnemonicParsing="false" selected="true" text="Facile" userData="10;10;10">
                            <toggleGroup>
                               <ToggleGroup fx:id="difficulte" />
                            </toggleGroup>
                         </RadioMenuItem>
-                        <RadioMenuItem mnemonicParsing="false" text="Moyen" toggleGroup="$difficulte" />
-                        <RadioMenuItem mnemonicParsing="false" text="Difficile" toggleGroup="$difficulte" />
+                        <RadioMenuItem mnemonicParsing="false" text="Moyen" toggleGroup="$difficulte" userData="20;20;50"/>
+                        <RadioMenuItem mnemonicParsing="false" text="Difficile" toggleGroup="$difficulte" userData="30;20;100"/>
                      </items>
                 </Menu>
               </menus>

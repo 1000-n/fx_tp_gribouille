@@ -19,6 +19,9 @@ public class ControleurDemineur implements Initializable{
 	private @FXML TextField tfNbMarques;
 	private @FXML GridPane gridPane;
 	
+	public ControleurDemineur() {
+	}
+	
 	public ControleurDemineur(ModeleDemineur modele) {
 		this.modele = modele;
 	}
@@ -28,7 +31,9 @@ public class ControleurDemineur implements Initializable{
 	public void initialize(URL location, ResourceBundle resources) {
 		tfNbInconnues.textProperty().bind(modele.nbInconnuesProperty().asString());
 		tfNbMarques.textProperty().bind(modele.nbMarquesProperty().asString());
-		difficulte.getSelectedToggle().toggleGroupProperty().addListener(ob -> initGrille(difficulte.getUserData().toString()));
+		difficulte.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+			initGrille(difficulte.getSelectedToggle().getUserData().toString());
+		});
 
 
 	}
@@ -38,7 +43,7 @@ public class ControleurDemineur implements Initializable{
 		gridPane.getRowConstraints().clear();
 		gridPane.getColumnConstraints().clear();
 		int[] tab = ModeleDemineur.parseUserData(userData);
-		modele.setTaille(tab[0],tab[1],tab[3]);
+		this.modele.setTaille(tab[0],tab[1],tab[2]);
 		for(int i = 0; i< tab[0]; i++) {
 			gridPane.getColumnConstraints().add(new ColumnConstraints(32));
 		}

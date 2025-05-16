@@ -9,22 +9,22 @@ import javafx.stage.Stage;
 
 
 public class Demineur extends Application{
-	private ModeleDemineur modele = new ModeleDemineur(0, 0, 0);
+	private ModeleDemineur modele = new ModeleDemineur(10, 10 , 10);
 
 	@Override
-	public void start(Stage stage) throws IOException {
-		stage.setTitle("demineur");
-		
-		FXMLLoader fxmlLoader = new FXMLLoader(Demineur.class.getResource("vue_app.fxml"));
-		
-	    ControleurDemineur controller = new ControleurDemineur(modele);
-	    fxmlLoader.setController(controller);
+	    public void start(Stage stage) throws IOException {
+	        FXMLLoader fxmlLoader = new FXMLLoader(Demineur.class.getResource("vue_app.fxml"));
 
-		Scene scene = new Scene(fxmlLoader.load(), 800, 600);
-	    stage.setScene(scene);
-	    
-	    stage.show();
-		
+	        ControleurDemineur controller = new ControleurDemineur(modele);
+	        fxmlLoader.setController(controller);
+	        Scene scene = new Scene(fxmlLoader.load(), 800, 600);
+
+	        stage.setTitle("Demineur!");
+	        stage.setScene(scene);
+	        stage.show();
+	      
+
+	        
 	}
 	
 	public static void main(String[] args) {
