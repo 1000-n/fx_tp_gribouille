@@ -22,12 +22,11 @@ public class GrilleController implements Initializable{
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		
-	grille.setStyle("-fx-background-color: seashell");
-		
+		grille.setStyle("-fx-background-color: seashell");
+		model.remplirGrille();
 		for(int i = 0; i < 3; i++ ) {
 			for(int j = 0; j < 3; j++) {
-				Label lab= new Label(String.format("L%dC%d", j, i));
-				System.out.println(lab.getText());
+				Label lab= new Label(model.getCase(j, i));
 				lab.setOnMouseClicked((MouseEvent e) -> lab.setText("Bonjour"));
 				lab.setMaxSize(1000, 1000);
 				lab.setAlignment(Pos.CENTER);
