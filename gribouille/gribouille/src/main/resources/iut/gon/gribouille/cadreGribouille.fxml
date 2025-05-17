@@ -1,15 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" >
-   <children>
-      <Label text="Primary View" />
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-</VBox>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <bottom>
+      <GridPane BorderPane.alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+               <children>
+                  <Label text="x : " />
+                  <Label text="0" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
+               <children>
+                  <Label text="y : " />
+                  <Label text="0" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
+               <children>
+                  <Label text="Épaisseur : " />
+                  <Label text="3" />
+               </children>
+            </HBox>
+            <Label text="Outil" GridPane.columnIndex="4" />
+            <Label text="Couleur" GridPane.columnIndex="3" />
+         </children>
+      </GridPane>
+   </bottom>
+   <center>
+      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Canvas height="344.0" width="500.0" />
+         </children>
+      </Pane>
+   </center>
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="Dessin">
+            <items>
+              <MenuItem mnemonicParsing="false" text="Charger" />
+                  <MenuItem mnemonicParsing="false" text="Sauvegarder" />
+                  <MenuItem mnemonicParsing="false" text="Exporter" />
+                  <SeparatorMenuItem mnemonicParsing="false" />
+                  <MenuItem mnemonicParsing="false" text="Quitter" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Outils">
+               <items>
+                  <Menu mnemonicParsing="false" text="Épaisseur">
+                    <items>
+                        <RadioMenuItem mnemonicParsing="false" text="1">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="epaisseur" />
+                           </toggleGroup>
+                        </RadioMenuItem>
+                        <RadioMenuItem mnemonicParsing="false" text="2" toggleGroup="$epaisseur" />
+                        <RadioMenuItem mnemonicParsing="false" text="3" toggleGroup="$epaisseur" />
+                        <RadioMenuItem mnemonicParsing="false" text="4" toggleGroup="$epaisseur" />
+                        <RadioMenuItem mnemonicParsing="false" text="5" toggleGroup="$epaisseur" />
+                        <RadioMenuItem mnemonicParsing="false" text="6" toggleGroup="$epaisseur" />
+                        <RadioMenuItem mnemonicParsing="false" text="7" toggleGroup="$epaisseur" />
+                        <RadioMenuItem mnemonicParsing="false" text="8" toggleGroup="$epaisseur" />
+                        <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$epaisseur" />
+                    </items>
+                  </Menu>
+                  <RadioMenuItem mnemonicParsing="false" text="Crayon">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="outils" />
+                     </toggleGroup>
+                  </RadioMenuItem>
+                  <RadioMenuItem mnemonicParsing="false" text="Étoile" toggleGroup="$outils" />
+               </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Aide">
+            <items>
+                  <MenuItem mnemonicParsing="false" text="A propos" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <right>
+      <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #CCCCCC;" BorderPane.alignment="CENTER">
+         <children>
+            <ColorPicker>
+               <VBox.margin>
+                  <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+               </VBox.margin>
+            </ColorPicker>
+            <TilePane prefHeight="200.0" prefWidth="200.0">
+               <children>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ff1f1f" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" TilePane.alignment="TOP_LEFT">
+                     <TilePane.margin>
+                        <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+                     </TilePane.margin>
+                  </Rectangle>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#04d400" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" TilePane.alignment="TOP_RIGHT">
+                     <TilePane.margin>
+                        <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+                     </TilePane.margin>
+                  </Rectangle>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4221ff" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#75d7ff" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ff0090" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fffe1f" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+               </children>
+            </TilePane>
+         </children>
+      </VBox>
+   </right>
+</BorderPane>
