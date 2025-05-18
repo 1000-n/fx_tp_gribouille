@@ -21,7 +21,7 @@
 <?import javafx.scene.shape.Rectangle?>
 
 
-<BorderPane fx:controller="iut.gon.gribouille.cadreGribouilleController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <bottom>
       <GridPane BorderPane.alignment="CENTER">
         <columnConstraints>
@@ -81,7 +81,7 @@
                <items>
                   <Menu mnemonicParsing="false" text="Épaisseur">
                     <items>
-                        <RadioMenuItem mnemonicParsing="false" text="1">
+                        <RadioMenuItem mnemonicParsing="false" text="1" selected="true" >
                            <toggleGroup>
                               <ToggleGroup fx:id="epaisseur" />
                            </toggleGroup>
@@ -96,7 +96,7 @@
                         <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$epaisseur" />
                     </items>
                   </Menu>
-                  <RadioMenuItem mnemonicParsing="false" text="Crayon">
+                  <RadioMenuItem mnemonicParsing="false" text="Crayon" selected="true">
                      <toggleGroup>
                         <ToggleGroup fx:id="outils" />
                      </toggleGroup>
