@@ -9,10 +9,14 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 
 public class cadreGribouilleController implements Initializable{
+	
+    private double prevX;
+    private double prevY;
 
     @FXML
     private Canvas canvas;
@@ -69,5 +73,22 @@ public class cadreGribouilleController implements Initializable{
 		canvas.widthProperty().bind(pane.widthProperty());
 		
 	}
+	
+	public void onMousePressed(MouseEvent evt) {
+		canvas.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
+        	prevX = e.getX();
+        	prevY = e.getY();	
+        });
+	}
+	
+	public void onMouseDragged(MouseEvent evt) {
+		canvas.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
+			prevX = e.getX();
+			prevY = e.getY();
+			canvas.getGraphicsContext2D().strokeLine(prevX, prevY, e.getX(), e.getY());
+		});
+	}
+	
+
 
 }

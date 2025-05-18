@@ -61,7 +61,7 @@
    <center>
       <Pane fx:id="pane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Canvas fx:id="canvas"  height="344.0" width="500.0" />
+            <Canvas fx:id="canvas"  height="344.0" width="500.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" />
          </children>
       </Pane>
    </center>

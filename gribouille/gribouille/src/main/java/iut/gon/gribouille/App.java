@@ -33,17 +33,6 @@ public class App extends Application {
         	else Platform.exit();
         });
         
-        Canvas dessin = (Canvas) scene.lookup("Canvas");
-        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
-        	prevX = e.getX();
-        	prevY = e.getY();
-        });
-        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
-        	prevX = e.getX();
-        	prevY = e.getY();
-        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, e.getX(), e.getY());
-        });
-        
     }
 
     static void setRoot(String fxml) throws IOException {
