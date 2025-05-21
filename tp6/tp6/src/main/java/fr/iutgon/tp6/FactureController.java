@@ -4,6 +4,8 @@ import fr.iutgon.tp6.modele.FabriqueProduits;
 import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
+import javafx.beans.binding.NumberBinding;
 import javafx.beans.binding.NumberExpression;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.value.ObservableValue;
@@ -78,7 +80,6 @@ public class FactureController implements Initializable {
 		        }
 		  };
 		  ChoiceBoxTableCell<Ligne,Produit> cell = new ChoiceBoxTableCell<Ligne, Produit>(converter, FXCollections.observableList(FabriqueProduits.getProduits()));
-		  cell.setConverter(converter);
 		  return cell;
 	  });
 	  
@@ -97,5 +98,9 @@ public class FactureController implements Initializable {
 	Random r = new Random();
 	Ligne ligne = new Ligne(r.nextInt(10), FabriqueProduits.getProduits().get(r.nextInt(4)));
 	table.getItems().add(ligne);
+	DoubleBinding total = new DoubleBinding();
+	for(Ligne l : table.getItems()) {
+		total = Bindings.add(total, l.getTotalTTC().doubleValue() );
+	}
   }
 }
