@@ -82,12 +82,12 @@ public class cadreGribouilleController implements Initializable{
 		canvas.widthProperty().bind(pane.widthProperty());
 		canvas.heightProperty().addListener(ob -> {
 			for(Figure fig : model.getFigures()) {
-				canvas.getGraphicsContext2D().strokeLine(fig.getPoints().get(0).getX(),fig.getPoints().get(0).getY(),fig.getPoints().get(fig.getPoints().lastIndexOf(fig)).getX(),fig.getPoints().get(fig.getPoints().lastIndexOf(fig)).getX());
+				redessiner();
 			}
 		});
 		canvas.widthProperty().addListener(ob -> {
 			for(Figure fig : model.getFigures()) {
-				canvas.getGraphicsContext2D().strokeLine(fig.getPoints().get(0).getX(),fig.getPoints().get(0).getY(),fig.getPoints().get(fig.getPoints().lastIndexOf(fig)).getX(),fig.getPoints().get(fig.getPoints().lastIndexOf(fig)).getX());
+				redessiner();
 			}
 		});
 		
@@ -112,6 +112,11 @@ public class cadreGribouilleController implements Initializable{
 			Trace trace = new Trace(Integer.parseInt(epaisseurSelected.getText()), colorPicker.getId(), prevX, prevY);
         	model.addFigure(trace);
 		});
+		
+	}
+	
+	public void redessiner() {
+		canvas.getGraphicsContext2D().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
 	}
 	
 
