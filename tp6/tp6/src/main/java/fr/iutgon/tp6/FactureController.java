@@ -47,6 +47,7 @@ public class FactureController implements Initializable {
   @Override
   public void initialize(URL location, ResourceBundle resources) {
 	  qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
+	  qte.setCellFactory(cell -> new TextFieldTableCell<>(new IntegerStringConverter()));
 	  
 	  produit.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne,Produit>, ObservableValue<Produit>>() {
 		
@@ -56,6 +57,32 @@ public class FactureController implements Initializable {
 		}
 	});
 	  
+	  produit.setCellFactory(lv -> {
+
+		  StringConverter<Produit> converter = new StringConverter<Produit>() {
+			  
+			  @Override
+		        public String toString(Produit prod) {
+		            return prod.getNom();
+		        }
+
+			  @Override
+		        public Produit fromString(String string) {
+				  for(Ligne ligne : table.getItems()){
+					  if(ligne.getProduit().getNom() == string) {
+						  return ligne.getProduit();
+					  }
+				  }
+				  return null;
+
+		        }
+		  };
+		  ChoiceBoxTableCell<Ligne,Produit> cell = new ChoiceBoxTableCell<Ligne, Produit>(converter, FXCollections.observableList(FabriqueProduits.getProduits()));
+		  cell.setConverter(converter);
+		  return cell;
+	  });
+	  
+
 	  prixUnitaire.setCellValueFactory( param -> param.getValue().produitProperty().get().prixProperty());
 	  totalHT.setCellValueFactory( param -> param.getValue().totalHTProperty());
 	  totalTTC.setCellValueFactory( param -> param.getValue().totalTTCProperty());
@@ -68,7 +95,7 @@ public class FactureController implements Initializable {
 
   public void onAjouter(ActionEvent actionEvent) {
 	Random r = new Random();
-	Ligne ligne = new Ligne(r.nextInt(10), FabriqueProduits.getProduits().get(0));
+	Ligne ligne = new Ligne(r.nextInt(10), FabriqueProduits.getProduits().get(r.nextInt(4)));
 	table.getItems().add(ligne);
   }
 }
