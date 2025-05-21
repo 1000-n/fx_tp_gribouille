@@ -16,6 +16,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.cell.ChoiceBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.cell.TextFieldTableCell;
@@ -45,10 +46,29 @@ public class FactureController implements Initializable {
    */
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    //TODO préparer la table
+	  qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
+	  
+	  produit.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne,Produit>, ObservableValue<Produit>>() {
+		
+		@Override
+		public ObservableValue<Produit> call(CellDataFeatures<Ligne, Produit> param) {
+			return param.getValue().produitProperty();
+		}
+	});
+	  
+	  prixUnitaire.setCellValueFactory( param -> param.getValue().produitProperty().get().prixProperty());
+	  totalHT.setCellValueFactory( param -> param.getValue().totalHTProperty());
+	  totalTTC.setCellValueFactory( param -> param.getValue().totalTTCProperty());
+
+
+
+	  
+	  
   }
 
   public void onAjouter(ActionEvent actionEvent) {
-    //TODO ajouter un produit aléatoire à la table
+	Random r = new Random();
+	Ligne ligne = new Ligne(r.nextInt(10), FabriqueProduits.getProduits().get(0));
+	table.getItems().add(ligne);
   }
 }
