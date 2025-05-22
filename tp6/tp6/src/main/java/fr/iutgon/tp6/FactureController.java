@@ -87,10 +87,8 @@ public class FactureController implements Initializable {
 	  prixUnitaire.setCellValueFactory( param -> param.getValue().produitProperty().get().prixProperty());
 	  totalHT.setCellValueFactory( param -> param.getValue().totalHTProperty());
 	  totalTTC.setCellValueFactory( param -> param.getValue().totalTTCProperty());
-
-
-
 	  
+	  	  
 	  
   }
 
@@ -98,9 +96,11 @@ public class FactureController implements Initializable {
 	Random r = new Random();
 	Ligne ligne = new Ligne(r.nextInt(10), FabriqueProduits.getProduits().get(r.nextInt(4)));
 	table.getItems().add(ligne);
-	DoubleBinding total = new DoubleBinding();
+	float total = 0f;
 	for(Ligne l : table.getItems()) {
-		total = Bindings.add(total, l.getTotalTTC().doubleValue() );
+		total = Bindings.add(total, l.totalTTCProperty()).floatValue();
 	}
+	sommeFacture.textProperty().set(Float.toString(total));
+
   }
 }
