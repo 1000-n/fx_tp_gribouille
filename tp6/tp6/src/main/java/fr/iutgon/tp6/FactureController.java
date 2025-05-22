@@ -14,6 +14,7 @@ import javafx.collections.ObservableList;
 import javafx.css.PseudoClass;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -22,6 +23,7 @@ import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.cell.ChoiceBoxTableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.cell.TextFieldTableCell;
+import javafx.scene.paint.Color;
 import javafx.util.Callback;
 import javafx.util.StringConverter;
 import javafx.util.converter.IntegerStringConverter;
@@ -38,6 +40,7 @@ public class FactureController implements Initializable {
   public TableColumn<Ligne, Number> totalHT;
   public TableColumn<Ligne, Number> totalTTC;
   public TextField sommeFacture;
+  private float total;
 
   /**
    Called to initialize a controller after its root element has been completely processed.
@@ -46,11 +49,42 @@ public class FactureController implements Initializable {
    {@code null} if the location is not known.
    @param resources The resources used to localize the root object, or {@code null} if
    */
-  @Override
-  public void initialize(URL location, ResourceBundle resources) {
+  	@Override
+  	public void initialize(URL location, ResourceBundle resources) {
 	  qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
 	  qte.setCellFactory(cell -> new TextFieldTableCell<>(new IntegerStringConverter()));
 	  
+	 /* qte.setCellFactory(new Callback<TableColumn<Ligne, Integer>,TableCell<Ligne, Integer>>() {
+		  @Override
+		    public TableCell<Ligne, Integer> call(TableColumn<Ligne, Integer> param) {
+			  	return new TableCell<Ligne, Integer>(){
+				  @Override
+				  protected void updateItem(Integer item,boolean empty){
+					  super.updateItem(item, empty);
+					  setAlignment(Pos.CENTER_RIGHT);
+					  	if(empty || item == null) {
+					  		setGraphic(null);
+					  		setText(null);
+					  	}
+					  	else {
+					  		setText(String.format("%.2f", Float.parseFloat(getText())));
+					  		if(Float.parseFloat(getText())<0){
+					  			setTextFill(Color.RED);
+					  		}
+					  		else {
+					  			setTextFill(Color.BLACK);
+					  		}
+					}
+				
+				 };
+			  };
+		  }
+	  });
+	  
+	  */
+	  
+	  
+
 	  produit.setCellValueFactory(new Callback<TableColumn.CellDataFeatures<Ligne,Produit>, ObservableValue<Produit>>() {
 		
 		@Override
@@ -71,7 +105,7 @@ public class FactureController implements Initializable {
 			  @Override
 		        public Produit fromString(String string) {
 				  for(Ligne ligne : table.getItems()){
-					  if(ligne.getProduit().getNom() == string) {
+					  if(ligne.getProduit().getNom().equals(string)) {
 						  return ligne.getProduit();
 					  }
 				  }
@@ -96,10 +130,7 @@ public class FactureController implements Initializable {
 	Random r = new Random();
 	Ligne ligne = new Ligne(r.nextInt(10), FabriqueProduits.getProduits().get(r.nextInt(4)));
 	table.getItems().add(ligne);
-	float total = 0f;
-	for(Ligne l : table.getItems()) {
-		total = Bindings.add(total, l.totalTTCProperty()).floatValue();
-	}
+	total = Bindings.add(total, ligne.totalTTCProperty()).floatValue();
 	sommeFacture.textProperty().set(Float.toString(total));
 
   }
