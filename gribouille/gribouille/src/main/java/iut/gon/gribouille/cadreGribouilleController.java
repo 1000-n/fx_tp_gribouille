@@ -7,6 +7,7 @@ import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Point;
 import iut.gon.gribouille.modele.Trace;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
@@ -20,8 +21,8 @@ import javafx.scene.shape.Rectangle;
 
 public class cadreGribouilleController implements Initializable{
 	
-    private double prevX;
-    private double prevY;
+    private SimpleDoubleProperty prevX = new SimpleDoubleProperty(0);
+    private SimpleDoubleProperty prevY = new SimpleDoubleProperty(0);;
     private Dessin model;
 
     @FXML
@@ -92,34 +93,39 @@ public class cadreGribouilleController implements Initializable{
 			}
 		});
 		
+		labelX.textProperty().bind(prevX.asString());
+		labelY.textProperty().bind(prevY.asString());
+
+		
+		
 	}
 	
 	public void onMousePressed(MouseEvent evt) {
-        	prevX = evt.getX();
-        	prevY = evt.getY();	
+        	prevX.set(evt.getX());
+        	prevY.set(evt.getY());	
         	RadioMenuItem epaisseurSelected = (RadioMenuItem) epaisseur.getSelectedToggle();
-        	Trace trace = new Trace(Integer.parseInt(epaisseurSelected.getText()), colorPicker.getId(), prevX, prevY);
+        	Trace trace = new Trace(Integer.parseInt(epaisseurSelected.getText()), colorPicker.getId(), prevX.get(), prevY.get());
         	model.addFigure(trace);
 	}
 	
 	public void onMouseDragged(MouseEvent evt) {
         	RadioMenuItem epaisseurSelected = (RadioMenuItem) epaisseur.getSelectedToggle();
-			canvas.getGraphicsContext2D().strokeLine(prevX, prevY, evt.getX(), evt.getY());
-			prevX = evt.getX();
-			prevY = evt.getY();
-			model.getFigures().get(model.getFigures().size()-1).addPoint(prevX, prevY);
+			canvas.getGraphicsContext2D().strokeLine(prevX.get(), prevY.get(), evt.getX(), evt.getY());
+			prevX.set(evt.getX());
+			prevY.set(evt.getY());
+			model.getFigures().get(model.getFigures().size()-1).addPoint(prevX.get(), prevY.get());
 		
 	}
 	
 	public void redessiner() {
 		canvas.getGraphicsContext2D().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
 		for(Figure fig : model.getFigures()) {
-			prevX = fig.getPoints().get(0).getX();
-			prevY = fig.getPoints().get(0).getY();
+			prevX.set(fig.getPoints().get(0).getX());
+			prevY.set(fig.getPoints().get(0).getY());
 			for(Point pts : fig.getPoints()) {
-				canvas.getGraphicsContext2D().strokeLine(prevX, prevY, pts.getX(), pts.getY());
-				prevX = pts.getX();
-				prevY = pts.getY();
+				canvas.getGraphicsContext2D().strokeLine(prevX.get(), prevY.get(), pts.getX(), pts.getY());
+				prevX.set(pts.getX());
+				prevY.set(pts.getY());
 			}
 		}
 	}

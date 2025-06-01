@@ -32,7 +32,8 @@ public class App extends Application {
         loader.setController(controller);
         scene = new Scene(loader.load(), 640, 480);
         
-        stage.setTitle("Gribouille !!");
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
+        
         stage.setScene(scene);
         stage.show();
         stage.addEventFilter(javafx.stage.WindowEvent.WINDOW_CLOSE_REQUEST, e -> {
