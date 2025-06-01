@@ -8,9 +8,11 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import javafx.stage.Window;
+
 
 import java.io.IOException;
+
+import iut.gon.gribouille.modele.Dessin;
 
 /**
  * JavaFX App
@@ -23,7 +25,15 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("cadreGribouille"), 640, 480);
+    	
+    	FXMLLoader loader = new FXMLLoader(getClass().getResource("cadreGribouille.fxml"));
+    	Dessin dessin = new Dessin();
+        cadreGribouilleController controller = new cadreGribouilleController(dessin);
+        loader.setController(controller);
+        scene = new Scene(loader.load(), 640, 480);
+        
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
+        
         stage.setScene(scene);
         stage.show();
         stage.addEventFilter(javafx.stage.WindowEvent.WINDOW_CLOSE_REQUEST, e -> {
@@ -33,26 +43,6 @@ public class App extends Application {
         	else Platform.exit();
         });
         
-        Canvas dessin = (Canvas) scene.lookup("Canvas");
-        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
-        	prevX = e.getX();
-        	prevY = e.getY();
-        });
-        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
-        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, e.getX(), e.getY());
-        	prevX = e.getX();
-        	prevY = e.getY();
-        });
-        
-    }
-
-    static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
-
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
     }
 
     public static void main(String[] args) {

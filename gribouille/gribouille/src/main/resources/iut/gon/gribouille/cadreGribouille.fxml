@@ -37,20 +37,20 @@
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <children>
-                  <Label text="x : " />
-                  <Label text="0" />
+                  <Label text="X : " />
+                  <Label fx:id="labelX" text="0" />
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
                <children>
-                  <Label text="y : " />
-                  <Label text="0" />
+                  <Label text="Y : " />
+                  <Label fx:id="labelY" text="0" />
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
                <children>
                   <Label text="Épaisseur : " />
-                  <Label text="3" />
+                  <Label fx:id="labelEpaisseur" text="3" />
                </children>
             </HBox>
             <Label text="Outil" GridPane.columnIndex="4" />
@@ -59,9 +59,9 @@
       </GridPane>
    </bottom>
    <center>
-      <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <Pane fx:id="pane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Canvas height="344.0" width="500.0" />
+            <Canvas fx:id="canvas"  height="344.0" width="500.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" />
          </children>
       </Pane>
    </center>
@@ -81,7 +81,7 @@
                <items>
                   <Menu mnemonicParsing="false" text="Épaisseur">
                     <items>
-                        <RadioMenuItem mnemonicParsing="false" text="1">
+                        <RadioMenuItem mnemonicParsing="false" text="1" selected="true" >
                            <toggleGroup>
                               <ToggleGroup fx:id="epaisseur" />
                            </toggleGroup>
@@ -96,7 +96,7 @@
                         <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$epaisseur" />
                     </items>
                   </Menu>
-                  <RadioMenuItem mnemonicParsing="false" text="Crayon">
+                  <RadioMenuItem mnemonicParsing="false" text="Crayon" selected="true">
                      <toggleGroup>
                         <ToggleGroup fx:id="outils" />
                      </toggleGroup>
@@ -115,29 +115,25 @@
    <right>
       <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #CCCCCC;" BorderPane.alignment="CENTER">
          <children>
-            <ColorPicker>
+            <ColorPicker fx:id="colorPicker">
                <VBox.margin>
                   <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                </VBox.margin>
             </ColorPicker>
             <TilePane prefHeight="200.0" prefWidth="200.0">
                <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ff1f1f" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" TilePane.alignment="TOP_LEFT">
+                  <Rectangle fx:id="rectangle1" arcHeight="5.0" arcWidth="5.0" fill="#ff1f1f" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0">
                      <TilePane.margin>
-                        <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+                        <Insets bottom="2.0" left="4.0" right="2.0" top="2.0" />
                      </TilePane.margin>
                   </Rectangle>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#04d400" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" TilePane.alignment="TOP_RIGHT">
-                     <TilePane.margin>
-                        <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
-                     </TilePane.margin>
-                  </Rectangle>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4221ff" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#75d7ff" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ff0090" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fffe1f" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle fx:id="rectangle2" arcHeight="5.0" arcWidth="5.0" fill="#04d400" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0"/>
+                  <Rectangle fx:id="rectangle3" arcHeight="5.0" arcWidth="5.0" fill="#4221ff" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle fx:id="rectangle4" arcHeight="5.0" arcWidth="5.0" fill="#75d7ff" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle fx:id="rectangle5" arcHeight="5.0" arcWidth="5.0" fill="#ff0090" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle fx:id="rectangle6" arcHeight="5.0" arcWidth="5.0" fill="#fffe1f" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle fx:id="rectangle7" arcHeight="5.0" arcWidth="5.0" fill="#000000" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
+                  <Rectangle fx:id="rectangle8" arcHeight="5.0" arcWidth="5.0" fill="#ffffff" height="44.0" stroke="BLACK" strokeType="INSIDE" width="44.0" />
                </children>
             </TilePane>
          </children>
