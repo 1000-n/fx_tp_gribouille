@@ -39,9 +39,9 @@ public class App extends Application {
         	prevY = e.getY();
         });
         dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, e -> {
+        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, e.getX(), e.getY());
         	prevX = e.getX();
         	prevY = e.getY();
-        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, e.getX(), e.getY());
         });
         
     }
