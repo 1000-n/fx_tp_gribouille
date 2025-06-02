@@ -22,7 +22,7 @@ import javafx.scene.shape.Rectangle;
 public class cadreGribouilleController implements Initializable{
 	
     private SimpleDoubleProperty prevX = new SimpleDoubleProperty(0);
-    private SimpleDoubleProperty prevY = new SimpleDoubleProperty(0);;
+    private SimpleDoubleProperty prevY = new SimpleDoubleProperty(0);
     private Dessin model;
 
     @FXML
@@ -49,29 +49,7 @@ public class cadreGribouilleController implements Initializable{
     @FXML
     private Pane pane;
 
-    @FXML
-    private Rectangle rectangle1;
-
-    @FXML
-    private Rectangle rectangle2;
-
-    @FXML
-    private Rectangle rectangle3;
-
-    @FXML
-    private Rectangle rectangle4;
-
-    @FXML
-    private Rectangle rectangle5;
-
-    @FXML
-    private Rectangle rectangle6;
-
-    @FXML
-    private Rectangle rectangle7;
-
-    @FXML
-    private Rectangle rectangle8;
+    
 
     public cadreGribouilleController(Dessin model) {
     	this.model = model;
