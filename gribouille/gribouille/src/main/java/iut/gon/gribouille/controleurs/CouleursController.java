@@ -31,4 +31,10 @@ public class CouleursController {
     
     @FXML
     public ColorPicker colorPicker;
+    
+    private Controleur controleur;
+    
+	public void setControleur(Controleur controleur) {
+		this.controleur = controleur;
+	}
 }

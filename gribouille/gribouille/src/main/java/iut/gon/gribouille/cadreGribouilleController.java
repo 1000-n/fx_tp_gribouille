@@ -21,33 +21,6 @@ import javafx.scene.shape.Rectangle;
 
 public class cadreGribouilleController implements Initializable{
 	
-    private SimpleDoubleProperty prevX = new SimpleDoubleProperty(0);
-    private SimpleDoubleProperty prevY = new SimpleDoubleProperty(0);
-    private Dessin model;
-
-    @FXML
-    private Canvas canvas;
-
-    @FXML
-    private ColorPicker colorPicker;
-
-    @FXML
-    private ToggleGroup epaisseur;
-
-    @FXML
-    private Label labelEpaisseur;
-
-    @FXML
-    private Label labelX;
-
-    @FXML
-    private Label labelY;
-
-    @FXML
-    private ToggleGroup outils;
-
-    @FXML
-    private Pane pane;
 
     
 

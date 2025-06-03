@@ -12,5 +12,11 @@ public class StatutController {
 
     @FXML
     public Label labelY;
+    
+    private Controleur controleur;
+
+	public void setControleur(Controleur controleur) {
+		this.controleur = controleur;
+	}
 
 }

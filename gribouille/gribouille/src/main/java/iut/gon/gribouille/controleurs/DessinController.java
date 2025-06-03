@@ -11,4 +11,10 @@ public class DessinController {
 	 @FXML
 	 public Pane pane;
 	 
+	 private Controleur controleur;
+	 
+		public void setControleur(Controleur controleur) {
+			this.controleur = controleur;
+		}
+	 
 }
