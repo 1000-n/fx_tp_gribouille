@@ -3,10 +3,9 @@ package iut.gon.gribouille;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.input.MouseEvent;
+
 import javafx.stage.Stage;
 
 
@@ -21,8 +20,6 @@ import iut.gon.gribouille.modele.Dessin;
 public class App extends Application {
 
     private static Scene scene;
-    private double prevX;
-    private double prevY;
 
     @Override
     public void start(Stage stage) throws IOException {

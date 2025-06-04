@@ -30,7 +30,7 @@
               <MenuItem mnemonicParsing="false" text="Sauvegarder" />
               <MenuItem mnemonicParsing="false" text="Exporter" />
               <SeparatorMenuItem mnemonicParsing="false" />
-              <MenuItem mnemonicParsing="false" text="Quitter" onQuitte="#onQuitte"/>
+              <MenuItem mnemonicParsing="false" text="Quitter" onAction="#onQuitte"/>
         </items>
       </Menu>
       <Menu mnemonicParsing="false" text="Outils">

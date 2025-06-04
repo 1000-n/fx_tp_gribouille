@@ -22,9 +22,9 @@
 
 
 
-  <Pane fx:id="pane" prefHeight="200.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #CCCCCC;" fx:controller="iut.gon.gribouille.controleurs.DessinController">
+  <Pane fx:id="dessin" prefHeight="200.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="iut.gon.gribouille.controleurs.DessinController">
      <children>
-        <Canvas fx:id="canvas"  height="344.0" width="500.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" />
+        <Canvas fx:id="canvas"  height="344.0" width="500.0" onMousePressed="#onMousePress" onMouseDragged="#onMouseDrag" />
      </children>
   </Pane>
    

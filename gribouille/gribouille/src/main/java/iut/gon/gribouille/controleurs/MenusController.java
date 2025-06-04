@@ -4,7 +4,6 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.input.MouseEvent;
 
 public class MenusController {
 	public @FXML MenuBar menu;
@@ -26,4 +25,5 @@ public class MenusController {
 			Platform.exit();
 		};
 	}
+	
 }

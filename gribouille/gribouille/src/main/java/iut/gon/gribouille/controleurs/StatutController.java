@@ -6,6 +6,9 @@ import javafx.scene.control.Label;
 public class StatutController {
 	@FXML
 	public Label labelEpaisseur;
+	
+	@FXML
+	public Label labelCouleur;
 
     @FXML
     public Label labelX;

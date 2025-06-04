@@ -26,12 +26,12 @@
       <fx:include source="status.fxml" fx:id="statut"/>
    </bottom>
    <center>
-      <fx:include source="dessin.fxml" fx:id="pane"/> 
+      <fx:include source="dessin.fxml" fx:id="dessin"/> 
    </center>
    <top>
       <fx:include source="menus.fxml" fx:id="menus"/>
    </top>
    <right>
-   		<fx:include source="couleurs.fxml" fx:id="colorBox"/>
+   		<fx:include source="couleurs.fxml" fx:id="couleurs"/>
    </right>
 </BorderPane>
