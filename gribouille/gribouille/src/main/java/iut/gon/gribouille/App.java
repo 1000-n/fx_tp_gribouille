@@ -5,7 +5,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 
 import javafx.scene.Scene;
-
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 
@@ -40,6 +40,10 @@ public class App extends Application {
         		Platform.exit();
         	}
         	else e.consume();
+        });
+        
+        stage.addEventHandler(KeyEvent.KEY_PRESSED, e -> {
+        	controller.onKeyPressed(e.getText());
         });
         
     }
