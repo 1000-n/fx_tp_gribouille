@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 public class DessinController {
 	 @FXML
@@ -43,5 +44,9 @@ public class DessinController {
 	 
 	 public void setEpaisseur(int epaisseur) {
 		 canvas.getGraphicsContext2D().setLineWidth(epaisseur);
+	 }
+	 
+	 public void setCouleur(Color c) {
+		 canvas.getGraphicsContext2D().setStroke(c);
 	 }
 }
