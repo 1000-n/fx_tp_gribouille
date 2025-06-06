@@ -4,6 +4,8 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import iut.gon.gribouille.Dialogues;
+import iut.gon.gribouille.Outil;
+import iut.gon.gribouille.OutilCrayon;
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Point;
@@ -24,6 +26,7 @@ public class Controleur implements Initializable {
     public Figure currentFig;
     public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<Color>(Color.BLACK);
     public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
+    public Outil outil = new OutilCrayon(this);
     
     @FXML
     private MenusController menusController;
@@ -35,7 +38,7 @@ public class Controleur implements Initializable {
     private CouleursController couleursController;
 
     @FXML
-    private DessinController dessinController;
+	public DessinController dessinController;
     
     public Controleur(Dessin model) {
     	this.model = model;
@@ -74,17 +77,11 @@ public class Controleur implements Initializable {
 	}
 	
 	public void onMousePressed(MouseEvent evt) {
-    	prevX.set(evt.getX());
-    	prevY.set(evt.getY());	
-    	Trace trace = new Trace(epaisseur.get(), couleur.asString().get(), prevX.get(), prevY.get());
-    	model.addFigure(trace);
+		outil.onMousePress(evt);
 	}
 
 	public void onMouseDragged(MouseEvent evt, Canvas canvas) {
-		canvas.getGraphicsContext2D().strokeLine(prevX.get(), prevY.get(), evt.getX(), evt.getY());
-		prevX.set(evt.getX());
-		prevY.set(evt.getY());
-		model.getFigures().get(model.getFigures().size()-1).addPoint(prevX.get(), prevY.get());
+		outil.onMouseDrag(evt);
 	}
 	
 	
