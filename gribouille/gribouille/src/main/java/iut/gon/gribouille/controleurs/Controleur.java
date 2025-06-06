@@ -6,6 +6,7 @@ import java.util.ResourceBundle;
 import iut.gon.gribouille.Dialogues;
 import iut.gon.gribouille.Outil;
 import iut.gon.gribouille.OutilCrayon;
+import iut.gon.gribouille.OutilEtoile;
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Point;
@@ -76,12 +77,27 @@ public class Controleur implements Initializable {
     	else return true;
 	}
 	
+	public void onCrayon() {
+		 this.outil = new OutilCrayon(this);
+		 statutController.labelOutil.setText("Crayon");
+	}
+	
+	public void onEtoile() {
+		 this.outil = new OutilEtoile(this);
+		 statutController.labelOutil.setText("Etoile");
+
+	}
+	
 	public void onMousePressed(MouseEvent evt) {
-		outil.onMousePress(evt);
+		double x = evt.getX();
+		double y = evt.getY();
+		outil.onMousePress(x, y);
 	}
 
 	public void onMouseDragged(MouseEvent evt, Canvas canvas) {
-		outil.onMouseDrag(evt);
+		double x = evt.getX();
+		double y = evt.getY();
+		outil.onMouseDrag(x, y);
 	}
 	
 	

@@ -33,6 +33,7 @@ public class DessinController {
 	 }
 	 
 	 public void onMousePress(MouseEvent evt) {
+		 
 		 controleur.onMousePressed(evt);
 	 }
 	 

@@ -1,11 +1,16 @@
 package iut.gon.gribouille.controleurs;
 
+import java.net.URL;
+import java.util.ResourceBundle;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.MenuBar;
+import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.ToggleGroup;
 
-public class MenusController {
+public class MenusController implements Initializable {
 	public @FXML MenuBar menu;
 	
 	@FXML
@@ -13,6 +18,12 @@ public class MenusController {
 	
     @FXML
     public ToggleGroup outils;
+    
+    @FXML
+	public RadioMenuItem radioMenuCrayon;
+	
+    @FXML
+	public RadioMenuItem radioMenuEtoile;
     
     private Controleur controleur;
     
@@ -24,6 +35,19 @@ public class MenusController {
 		if(controleur.onQuitter()) {
 			Platform.exit();
 		};
+	}
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		outils.selectedToggleProperty().addListener((ob, oldV, newV) ->{
+			if(newV == radioMenuEtoile) {
+				controleur.onEtoile();
+			}
+			else {
+				controleur.onCrayon();
+			}
+			
+		});
 	}
 	
 }

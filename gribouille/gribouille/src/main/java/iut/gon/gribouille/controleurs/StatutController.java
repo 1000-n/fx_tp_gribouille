@@ -9,6 +9,9 @@ public class StatutController {
 	
 	@FXML
 	public Label labelCouleur;
+	
+	@FXML
+	public Label labelOutil;
 
     @FXML
     public Label labelX;

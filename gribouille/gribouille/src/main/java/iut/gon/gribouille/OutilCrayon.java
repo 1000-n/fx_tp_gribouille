@@ -10,17 +10,20 @@ public class OutilCrayon extends Outil{
 		super(controlleur);
 	}
 	
-	public void onMousePress(MouseEvent evt) {
-    	controlleur.prevX.set(evt.getX());
-    	controlleur.prevY.set(evt.getY());	
-    	Trace trace = new Trace(controlleur.epaisseur.get(), controlleur.couleur.asString().get(), controlleur.prevX.get(), controlleur.prevY.get());
-    	controlleur.model.addFigure(trace);
+	public void onMousePress(double x, double y) {
+
+		controlleur.currentFig = new Trace(controlleur.epaisseur.get(), controlleur.couleur.asString().get(), x , y );
+    	controlleur.model.addFigure(controlleur.currentFig);
+    	controlleur.prevX.set(x);
+    	controlleur.prevY.set(y);
+    	
+    	
 	}
-	public void onMouseDrag(MouseEvent evt) {
-		controlleur.dessinController.canvas.getGraphicsContext2D().strokeLine(controlleur.prevX.get(), controlleur.prevY.get(), evt.getX(), evt.getY());
-		controlleur.prevX.set(evt.getX());
-		controlleur.prevY.set(evt.getY());
-		controlleur.model.getFigures().get(controlleur.model.getFigures().size()-1).addPoint(controlleur.prevX.get(), controlleur.prevY.get());
+	public void onMouseDrag(double x, double y) {
+		controlleur.dessinController.trace(controlleur.prevX.get(),controlleur.prevY.get(),x, y);
+		controlleur.currentFig.addPoint(controlleur.prevX.get(), controlleur.prevY.get());
+		controlleur.prevX.set(x);
+		controlleur.prevY.set(y);
 	}
 
 }

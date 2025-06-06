@@ -11,6 +11,6 @@ public abstract class Outil {
 		this.controlleur = controlleur;
 	}
 	
-	public void onMousePress(MouseEvent evt) {};
-	public void onMouseDrag(MouseEvent evt) {};
+	public void onMousePress(double x, double y) {};
+	public void onMouseDrag(double x, double y) {};
 }
