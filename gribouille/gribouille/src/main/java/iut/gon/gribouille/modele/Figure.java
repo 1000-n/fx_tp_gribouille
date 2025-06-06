@@ -3,18 +3,20 @@ package iut.gon.gribouille.modele;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.scene.paint.Color;
+
 /**
  Stocke une figure
  */
 public abstract class Figure {
   protected int epaisseur;
-  protected String couleur;
+  protected Color couleur;
   protected List<Point> points = new ArrayList<>();
 
   /**
    Crée une figure avec une épaisseur et une couleur
    */
-  public Figure(int epaisseur, String couleur) {
+  public Figure(int epaisseur, Color couleur) {
     this.epaisseur = epaisseur;
     this.couleur = couleur;
   }
@@ -32,7 +34,7 @@ public abstract class Figure {
    @return un int représentant la couleur de la figure
    */
   public String getCouleur() {
-    return couleur;
+    return couleur.toString();
   }
 
   /**

@@ -1,5 +1,7 @@
 package iut.gon.gribouille.modele;
 
+import javafx.scene.paint.Color;
+
 /**
  Stocke une figure "Trace"
  */
@@ -9,7 +11,7 @@ public class Trace extends Figure {
    Crée une Trace avec une épaisseur, une couleur et un premier point
    */
   public Trace(int epaisseur, String couleur, double x0, double y0) {
-    super(epaisseur, couleur);
+    super(epaisseur,Color.valueOf(couleur));
     points.add(new Point(x0, y0));
   }
 
@@ -31,6 +33,6 @@ public class Trace extends Figure {
   @Override
   public Figure changeEpaisseur(int nouvelleEpaisseur) {
     Point dernier = points.get(points.size() - 1);
-    return new Trace(nouvelleEpaisseur, couleur, dernier.getX(), dernier.getY());
+    return new Trace(nouvelleEpaisseur, couleur.toString(), dernier.getX(), dernier.getY());
   }
 }

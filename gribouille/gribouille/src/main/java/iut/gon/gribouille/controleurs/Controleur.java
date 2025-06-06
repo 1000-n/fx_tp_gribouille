@@ -93,6 +93,8 @@ public class Controleur implements Initializable {
 	public void onMousePressed(MouseEvent evt) {
 		double x = evt.getX();
 		double y = evt.getY();
+    	dessinController.setEpaisseur(epaisseur.get());
+    	dessinController.setCouleur(couleur.get());
 		outil.onMousePress(x, y);
 	}
 

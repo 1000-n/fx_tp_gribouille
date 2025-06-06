@@ -1,5 +1,6 @@
 package iut.gon.gribouille.modele;
 
+
 /**
  Stocke une Figure "Etoile"
  */
@@ -13,7 +14,7 @@ public class Etoile extends Figure {
    Crée une étoile avec une épaisseur, une couleur et un centre
    */
   public Etoile(int epaisseur, String couleur, double xc, double yc) {
-    super(epaisseur, couleur);
+    super(epaisseur, javafx.scene.paint.Color.valueOf(couleur));
     centre = new Point(xc, yc);
   }
 
@@ -29,7 +30,7 @@ public class Etoile extends Figure {
   }
 
   public Figure changeEpaisseur(int nouvelleEpaisseur) {
-    return new Etoile(nouvelleEpaisseur, couleur, centre.getX(), centre.getY());
+    return new Etoile(nouvelleEpaisseur, couleur.toString(), centre.getX(), centre.getY());
   }
 
 }
