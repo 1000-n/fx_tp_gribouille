@@ -16,6 +16,7 @@ public class OutilCrayon extends Outil{
     	controlleur.model.addFigure(controlleur.currentFig);
     	controlleur.prevX.set(x);
     	controlleur.prevY.set(y);
+    	controlleur.dessinController.setEpaisseur(controlleur.epaisseur.get());
     	
     	
 	}

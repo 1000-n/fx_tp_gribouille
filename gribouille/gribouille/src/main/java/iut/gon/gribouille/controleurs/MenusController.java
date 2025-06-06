@@ -48,6 +48,11 @@ public class MenusController implements Initializable {
 			}
 			
 		});
+		
+		
+		epaisseur.selectedToggleProperty().addListener((ob, oldV, newV) -> {
+			controleur.epaisseur.set(Integer.parseInt(((RadioMenuItem) newV).getText()));
+		});
 	}
 	
 }

@@ -68,6 +68,8 @@ public class Controleur implements Initializable {
 		statutController.labelEpaisseur.textProperty().bind(epaisseur.asString());
 		statutController.labelCouleur.textProperty().bind(couleur.asString());
 		
+		
+		
 	}
     
 	public boolean onQuitter() {
@@ -103,14 +105,21 @@ public class Controleur implements Initializable {
 	
 	public void redessiner(Canvas canvas) {
 		canvas.getGraphicsContext2D().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+
 		for(Figure fig : model.getFigures()) {
 			prevX.set(fig.getPoints().get(0).getX());
 			prevY.set(fig.getPoints().get(0).getY());
 			for(Point pts : fig.getPoints()) {
+		    	dessinController.setEpaisseur(fig.getEpaisseur());
+
 				canvas.getGraphicsContext2D().strokeLine(prevX.get(), prevY.get(), pts.getX(), pts.getY());
 				prevX.set(pts.getX());
 				prevY.set(pts.getY());
 			}
 		}
+	}
+	
+	public void setEpaisseur(int epaisseur) {
+		this.epaisseur.set(epaisseur);
 	}
 }

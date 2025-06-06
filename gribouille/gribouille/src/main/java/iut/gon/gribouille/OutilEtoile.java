@@ -19,6 +19,8 @@ public class OutilEtoile extends Outil{
         this.centreY = y;
         controlleur.currentFig = new Trace(controlleur.epaisseur.get(), controlleur.couleur.asString().get(),x, y );
         controlleur.model.addFigure(controlleur.currentFig);
+    	controlleur.dessinController.setEpaisseur(controlleur.epaisseur.get());
+
 	}
 	
 	

@@ -40,4 +40,8 @@ public class DessinController {
 	 public void onMouseDrag(MouseEvent evt) {
 		 controleur.onMouseDragged(evt, this.canvas);
 	 }
+	 
+	 public void setEpaisseur(int epaisseur) {
+		 canvas.getGraphicsContext2D().setLineWidth(epaisseur);
+	 }
 }
